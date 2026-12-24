@@ -1,24 +1,28 @@
-package Shop_Project.src.shop.model;
+package shop.model;
 
 // CLASS CUSTOMER
 
 public class Customer {
 
-    private int id;
-    private String name;
-    private String email;
-    private String customer_type;
-    private double discount;
+    private final int id;
+    private final String name;
+    private final String email;
+    private final String phone;
+    private final String address;
+    private final int typeId;
+    // private final double discount;
 
     private ShoppingCart cart;
 
-    public Customer(int id, String name, String email, String customer_type, double discount) {
+    public Customer(int id, String name, String email, String phone, String address ,int typeId ) {
 
         this.id = id;
         this.name = name;
         this.email = email;
-        this.customer_type = customer_type;
-        this.discount = discount;
+        this.phone=phone;
+        this.address=address;
+        this.typeId=typeId;
+      
         this.cart = new ShoppingCart();
 
     }
@@ -34,25 +38,38 @@ public class Customer {
             System.out.println("Not enough stock!");
         }
     }
-
+     public ShoppingCart getCart() {
+        return cart;
+    }
     public void showcart() {
         cart.showcart();
     }
 
-    public ShoppingCart getCart() {
-        return cart;
+    public int getId() { 
+        return id; 
     }
 
-    public String getName() {
+    public String getName() { 
         return name;
-    }
+     }
+    public String getEmail() { 
+        return email;
+     }
 
-    public double getDiscount() {
-        return discount;
+    public String getPhone() { 
+        return phone;
+     }
+    public String getAddress() { 
+        return address; 
     }
+    public int getTypeId() {
+         return typeId;
+         }
 
-    public String getCustomerType() {
-        return customer_type;
+    @Override
+    public String toString() {
+        return id + " | " + name + " | " + email + " | "
+                + phone + " | " + address + " | " + typeId;
     }
 
 }

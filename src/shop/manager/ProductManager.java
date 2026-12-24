@@ -1,133 +1,120 @@
-package Shop_Project.src.shop.manager;
+package shop.manager;
 
-import Shop_Project.src.shop.model.Product;
-import java.io.*;
-import java.util.HashMap;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import shop.model.Product;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.file.*;
+import java.util.*;
 
-// CLASS PRODUCT_MANAGER
 public class ProductManager {
 
-    private String file = "Shop_Project\\data\\Products.csv";
-    private HashMap<String, Product> productMap;
+    private final Path productFile = Paths.get("data", "Products.csv");
+    private final Path categoryFile = Paths.get("data", "Categories.csv");
 
-    public ProductManager() {
-
-        productMap = new HashMap<>();
-
-    }
-
-    // load Data from csv file
+    private final Map<String, Product> productMap = new HashMap<>();
+    private final Map<Integer, String> categories = new HashMap<>();
+    
+    private boolean loaded = false;
 
     public void loadProducts() {
-
-        BufferedReader reader = null;
-        String line;
-        boolean first_line = true;
-
+        loaded = false;
+        productMap.clear();
+        categories.clear();
         try {
-            reader = new BufferedReader(new FileReader(file));
-            while ((line = reader.readLine()) != null) {
-
-                if (first_line) {
-                    first_line = false;
-                    continue;
-                }
-                if(line.trim().isEmpty()){
-                    continue;
-                }
-
-                String[] row = line.split(",");
-
-                int id = Integer.parseInt(row[0].trim());
-                String name = row[1].trim();
-                Double price = Double.parseDouble(row[2].trim());
-                int stock = Integer.parseInt(row[3].trim());
-
-                Product p = new Product(id, name, price, stock);
-                productMap.put(name.toLowerCase(), p);
-
+            for (String[] row : readRows(categoryFile)) {
+                categories.put(Integer.parseInt(row[0].trim()), row[1].trim());
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (reader != null) {
-                    reader.close();
-
-                }
-
-            } catch (IOException e) {
-                e.printStackTrace();
-
+            for (String[] row : readRows(productFile)) {
+                Product p = new Product(
+                        Integer.parseInt(row[0].trim()),
+                        row[1].trim(),
+                        Integer.parseInt(row[2].trim()),
+                        new BigDecimal(row[3].trim()),
+                        Integer.parseInt(row[4].trim()));
+                productMap.put(p.getName().toLowerCase(), p);
             }
-
+            loaded = true;
+        } catch (IOException | RuntimeException e) {
+            System.out.println("Could not load data: " + e.getMessage());
         }
-
     }
 
-    // find product information
+    private List<String[]> readRows(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        List<String[]> rows = new ArrayList<>();
+        for (int i = 1; i < lines.size(); i++) { // skip header
+            if (!lines.get(i).trim().isEmpty()) {
+                rows.add(lines.get(i).split(","));
+            }
+        }
+        return rows;
+    }
 
     public Product findProduct(String name) {
-
-        return productMap.get(name.toLowerCase());
+        return productMap.get(name.trim().toLowerCase());
     }
 
-    // show products
+    private List<Product> sortedProducts() {
+        List<Product> list = new ArrayList<>(productMap.values());
+        list.sort(Comparator.comparingInt(Product::getId));
+        return list;
+    }
 
     public void showProducts() {
         if (productMap.isEmpty()) {
-            System.out.println("No products available. ");
+            System.out.println("No products available.");
             return;
-
         }
-        List<Product> sorted = new ArrayList<>(productMap.values());
-        sorted.sort(Comparator.comparingInt(Product::getId));
-
-        System.out.printf("%-8s%-15s%-10s%-8s%n", "ID", "Name", "Price", "Stock");
-        System.out.println("----------------------------------------");
-        for (Product p : sorted) {
-
-            System.out.printf("%-8d%-15s%-10.2f%-8d%n", p.getId(), p.getName(), p.getPrice(), p.getStock());
-
+        System.out.printf("%-6s%-18s%-13s%-10s%-6s%n",
+                "ID", "Name", "Category", "Price", "Stock");
+        System.out.println("-----------------------------------------------------");
+        for (Product p : sortedProducts()) {
+            System.out.printf("%-6d%-18s%-13s%-10.2f%-6d%n", p.getId(), p.getName(),
+                    categories.getOrDefault(p.getCategoryId(), "-"),
+                    p.getPrice(), p.getStock());
         }
-
     }
 
-    // add new product into csv file
+    public boolean addProduct(int id, String name, int categoryId,
+                              BigDecimal price, int stock) {
+        String cleanName = name.trim();
+        String key = cleanName.toLowerCase();
+        boolean idExists = productMap.values().stream().anyMatch(p -> p.getId() == id);
 
-    public boolean addProduct(int id, String name, double price, int stock) {
-
-        String key = name.toLowerCase();
-
-        if (productMap.containsKey(key)) {
+        if (!loaded || idExists || productMap.containsKey(key)
+                || cleanName.isEmpty() || cleanName.contains(",")
+                || !categories.containsKey(categoryId)
+                || price.signum() <= 0 || stock < 0) {
             return false;
         }
 
-        Product p = new Product(id, name, price, stock);
-        productMap.put(key, p);
-        savetofile(p);
+        productMap.put(key, new Product(id, cleanName, categoryId, price, stock));
+        if (!saveProducts()) {
+            productMap.remove(key);
+            return false;
+        }
         return true;
-
     }
 
-    // save all of the changes in csv file
-
-    public void savetofile(Product p) {
-        try (BufferedWriter writter = new BufferedWriter(new FileWriter(file, true))) {
-            writter.newLine();
-            writter.write(p.getId() + "," + p.getName() + "," + p.getPrice() + "," + p.getStock());
-
+    // call this after stock changes (checkout)
+    public boolean saveProducts() {
+        if (!loaded) {
+            return false;
+        }
+        List<String> lines = new ArrayList<>();
+        lines.add("id,name,category_id,price,stock");
+        for (Product p : sortedProducts()) {
+            lines.add(p.getId() + "," + p.getName() + "," + p.getCategoryId() + ","
+                    + p.getPrice().toPlainString() + "," + p.getStock());
+        }
+        try {
+            Path temp = productFile.resolveSibling("Products.tmp");
+            Files.write(temp, lines);
+            Files.move(temp, productFile, StandardCopyOption.REPLACE_EXISTING);
+            return true;
         } catch (IOException e) {
-
-            e.printStackTrace();
-
+            System.out.println("Could not save products: " + e.getMessage());
+            return false;
         }
-        {
-
-        }
-
     }
 }

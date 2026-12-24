@@ -1,59 +1,50 @@
 package shop.manager;
 
 import shop.model.Customer;
-import java.io.*;
-import java.util.HashMap;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.*;
 
 public class CustomerManager {
 
-    private String file = "data\\Customers.csv";
-    private HashMap<Integer, Customer> customerMap;
+    private final Path customerFile = Paths.get("data", "Customers.csv");
+    private final Path typeFile = Paths.get("data", "CustomerTypes.csv");
 
-    public CustomerManager() {
-        customerMap = new HashMap<>();
-    }
+    private final Map<Integer, Customer> customerMap = new HashMap<>();
+    private final Map<Integer, Integer> discounts = new HashMap<>();
 
     public void loadCustomers() {
-        BufferedReader reader = null;
-        String line;
-        boolean firstLine = true;
-
+        customerMap.clear();
+        discounts.clear();
         try {
-            reader = new BufferedReader(new FileReader(file));
-            while ((line = reader.readLine()) != null) {
-                if (firstLine) {
-                    firstLine = false;
-                    continue;
-                }
-                if (line.trim().isEmpty()) {
-                    continue;
-                }
-                String[] row = line.split(",");
-
-                int id = Integer.parseInt(row[0].trim());
-                String name = row[1].trim();
-                String email = row[2].trim();
-                String phone=row[3].trim();
-                String address=row[4].trim();
-                int typeId = Integer.parseInt(row[5].trim());
-                Customer c = new Customer(id, name, email,phone,address,typeId);
-                customerMap.put(id, c);
+            for (String[] row : readRows(typeFile)) {
+                discounts.put(Integer.parseInt(row[0].trim()),
+                        Integer.parseInt(row[2].trim()));
             }
+            for (String[] row : readRows(customerFile)) {
+                Customer c = new Customer(
+                        Integer.parseInt(row[0].trim()),
+                        row[1].trim(),
+                        row[2].trim(),
+                        row[3].trim(),
+                        row[4].trim(),
+                        Integer.parseInt(row[5].trim()));
+                customerMap.put(c.getId(), c);
+            }
+        } catch (IOException | RuntimeException e) {
+            System.out.println("Could not load customers: " + e.getMessage());
+        }
+    }
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (reader != null) {
-                    reader.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
+    private List<String[]> readRows(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        List<String[]> rows = new ArrayList<>();
+        for (int i = 1; i < lines.size(); i++) { // skip header
+            if (!lines.get(i).trim().isEmpty()) {
+                rows.add(lines.get(i).split(","));
             }
         }
+        return rows;
     }
 
     public Customer findCustomer(int id) {
@@ -64,4 +55,7 @@ public class CustomerManager {
         return customerMap.size();
     }
 
+    public int getDiscountPercent(Customer customer) {
+        return discounts.getOrDefault(customer.getTypeId(), 0);
+    }
 }
