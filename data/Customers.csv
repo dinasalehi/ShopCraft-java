@@ -1,0 +1,16 @@
+id,name,email,customer_type,discount
+1,Olivia Carter,olivia@example.com,Loyal,10
+2,Noah Bennett,noah@example.com,Loyal,10
+3,Emma Wilson,emma@example.com,Regular,5
+4,Liam Foster,liam@example.com,New,3
+5,Ava Mitchell,ava@example.com,Occasional,2
+6,Ethan Brooks,ethan@example.com,Loyal,10
+7,Sophia Reed,sophia@example.com,Regular,5
+8,Mason Hayes,mason@example.com,New,3
+9,Isabella Price,isabella@example.com,Occasional,2
+10,James Cooper,james@example.com,Loyal,10
+11,Mia Turner,mia@example.com,Regular,5
+12,Lucas Morgan,lucas@example.com,New,3
+13,Amelia Scott,amelia@example.com,Loyal,10
+14,Benjamin Ward,benjamin@example.com,Occasional,2
+15,Charlotte Gray,charlotte@example.com,Regular,5
