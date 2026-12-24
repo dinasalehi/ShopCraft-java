@@ -1,26 +1,91 @@
-id,name,price,stock
-1,Milk,2.5,40
-2,Cheese,5.75,25
-3,Yogurt,1.8,35
-4,Butter,3.2,18
-5,Cream,2.9,15
-6,Eggs,4.0,30
-7,Bread,1.5,50
-8,Orange Juice,3.25,22
-9,Apple,0.6,100
-10,Banana,0.35,85
-11,Orange,0.5,70
-12,Grapes,2.4,28
-13,Strawberry,3.8,16
-14,Tomato,0.75,60
-15,Potato,0.4,120
-16,Onion,0.45,90
-17,Carrot,0.55,65
-18,Cucumber,0.7,45
-19,Lettuce,1.2,20
-20,Bell Pepper,0.9,38
-18,yoghurt,4.0,88
-18,yoghurt,4.0,88
-18,yoghurt,4.0,88
-18,yoghurt,4.0,88
-18,yoghurt,4.0,88
+id,name,category_id,price,stock
+1,Milk,1,2.5,40
+2,Cheese,1,5.75,25
+3,Yogurt,1,1.8,35
+4,Butter,1,3.2,18
+5,Cream,1,2.9,15
+6,Eggs,2,4.0,30
+7,Bread,3,1.5,50
+8,Orange Juice,4,3.25,22
+9,Apple,5,0.6,100
+10,Banana,5,0.35,85
+11,Orange,5,0.5,70
+12,Grapes,5,2.4,28
+13,Strawberry,5,3.8,16
+14,Tomato,6,0.75,60
+15,Potato,6,0.4,120
+16,Onion,6,0.45,90
+17,Carrot,6,0.55,65
+18,Cucumber,6,0.7,45
+19,Lettuce,6,1.2,20
+20,Bell Pepper,6,0.9,38
+21,Skim Milk,1,2.3,30
+22,Chocolate Milk,1,2.8,25
+23,Mozzarella,1,5.2,20
+24,Cheddar,1,6.1,18
+25,Feta Cheese,1,4.9,22
+26,Cream Cheese,1,3.4,20
+27,Greek Yogurt,1,2.6,30
+28,Sour Cream,1,2.4,16
+29,Kefir,1,3.0,14
+30,Doogh,1,1.6,40
+31,White Eggs 6,2,2.1,40
+32,Brown Eggs 6,2,2.4,35
+33,White Eggs 12,2,3.9,30
+34,Brown Eggs 12,2,4.4,28
+35,White Eggs 30,2,9.0,12
+36,Brown Eggs 30,2,9.8,10
+37,Organic Eggs 6,2,3.2,25
+38,Organic Eggs 12,2,5.9,18
+39,Free Range 6,2,3.0,22
+40,Free Range 12,2,5.5,16
+41,Jumbo Eggs 6,2,2.9,20
+42,Quail Eggs 12,2,3.5,15
+43,Quail Eggs 24,2,6.4,10
+44,Duck Eggs 6,2,4.8,8
+45,Baguette,3,1.8,30
+46,Brown Bread,3,2.0,28
+47,Barbari Bread,3,0.9,60
+48,Sangak Bread,3,1.1,55
+49,Lavash,3,0.8,70
+50,Toast Bread,3,2.2,35
+51,Burger Buns,3,2.5,24
+52,Croissant,3,1.4,30
+53,Donut,3,1.2,26
+54,Muffin,3,1.6,22
+55,Cupcake,3,1.5,20
+56,Bagel,3,1.3,18
+57,Pita Bread,3,1.7,32
+58,Cinnamon Roll,3,2.1,15
+59,Apple Juice,4,3.0,24
+60,Mango Juice,4,3.5,18
+61,Peach Juice,4,3.1,20
+62,Cherry Juice,4,3.4,16
+63,Mineral Water,4,0.6,120
+64,Sparkling Water,4,0.9,60
+65,Cola,4,1.5,80
+66,Lemon Soda,4,1.4,50
+67,Iced Tea,4,1.8,40
+68,Lemonade,4,2.0,30
+69,Malt Drink,4,1.6,45
+70,Energy Drink,4,2.5,25
+71,Iced Coffee,4,2.7,20
+72,Mint Syrup,4,3.8,12
+73,Peach,5,0.8,50
+74,Pear,5,0.7,45
+75,Kiwi,5,0.4,75
+76,Mango,5,1.6,30
+77,Pineapple,5,3.0,14
+78,Watermelon,5,4.5,20
+79,Melon,5,3.2,18
+80,Cherry,5,4.2,15
+81,Apricot,5,0.5,40
+82,Pomegranate,5,1.1,35
+83,Garlic,6,0.3,80
+84,Eggplant,6,0.8,40
+85,Zucchini,6,0.7,45
+86,Cabbage,6,1.4,22
+87,Cauliflower,6,1.9,18
+88,Broccoli,6,1.7,20
+89,Spinach,6,1.1,25
+90,Mushroom,6,2.2,30
