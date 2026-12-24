@@ -1,6 +1,6 @@
-package Shop_Project.src.shop.manager;
+package shop.manager;
 
-import Shop_Project.src.shop.model.Customer;
+import shop.model.Customer;
 import java.io.*;
 import java.util.HashMap;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.util.List;
 
 public class CustomerManager {
 
-    private String file = "Shop_Project\\data\\Customers.csv";
+    private String file = "data\\Customers.csv";
     private HashMap<Integer, Customer> customerMap;
 
     public CustomerManager() {
@@ -36,10 +36,10 @@ public class CustomerManager {
                 int id = Integer.parseInt(row[0].trim());
                 String name = row[1].trim();
                 String email = row[2].trim();
-                String type = row[3].trim();
-                double discount = Double.parseDouble(row[4].trim());
-
-                Customer c = new Customer(id, name, email, type, discount);
+                String phone=row[3].trim();
+                String address=row[4].trim();
+                int typeId = Integer.parseInt(row[5].trim());
+                Customer c = new Customer(id, name, email,phone,address,typeId);
                 customerMap.put(id, c);
             }
 
