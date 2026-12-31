@@ -47,6 +47,43 @@ public class CustomerManager {
         return rows;
     }
 
+
+    public Customer login(String email, String phone) {
+    for (Customer c : customerMap.values()) {
+        if (c.getEmail().equalsIgnoreCase(email) && c.getPhone().equals(phone)) {
+            return c;
+        }
+    }
+    return null;
+    }
+
+
+    public Customer register(String name, String email, String phone, String address) {
+        for (String value : new String[]{name, email, phone, address}) {
+            if (value.isBlank() || value.contains(",")) return null;
+        }
+
+        if (customerMap.values().stream().anyMatch(c -> c.getEmail().equalsIgnoreCase(email))) {
+            return null;
+        }
+
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(customerFile));
+            lines.removeIf(String::isBlank);
+            int id = customerMap.keySet().stream().mapToInt(i -> i).max().orElse(0) + 1;
+            lines.add(id + "," + name + "," + email + "," + phone + "," + address + ",3"); // 3 = New
+            Files.write(customerFile, lines);
+            Customer c = new Customer(id, name, email, phone, address, 3);
+            customerMap.put(id, c);
+            return c;
+
+        } catch (IOException e) {
+            System.out.println("Could not save customer: " + e.getMessage());
+            return null;
+        }
+        
+    }
+
     public Customer findCustomer(int id) {
         return customerMap.get(id);
     }
